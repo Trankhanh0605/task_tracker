@@ -19,8 +19,8 @@ with open(filename, "r+") as file:
     new_id=data["tasks"][-1]["id"]+1
   
   parser.add_argument("crud_method", type=str)
-  parser.add_argument("task_id", type=int, default=new_id)
-  parser.add_argument("task", type=str)
+  parser.add_argument("task_id", type=int, default=new_id-1)
+  parser.add_argument("task", type=str, default=)
   
   args_list=parser.parse_args()
   
@@ -43,17 +43,20 @@ with open(filename, "r+") as file:
   elif args_list.crud_method =="update":
     data["tasks"][args_list.task_id-1]["description"]=str(args_list.task)
     data["tasks"][args_list.task_id-1]["updateAt"]=datetime.now().isoformat()
-  
+    
+  # Delete
+  elif args_list.crud_method=="delete": 
+    tasks=data["tasks"]
+    for i, entry in enumerate(tasks): 
+      if entry["id"]==(args_list.task_id-1): 
+        del tasks[i]
+        break
   
   file.seek(0)
   json.dump(data, file, indent=2)
   file.truncate()
   
 file.close()
-
-
-
-
 
 # Print the latest file
 with open(filename, "r") as printfile:
