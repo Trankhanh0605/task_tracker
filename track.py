@@ -1,6 +1,7 @@
 import argparse
 import json
 from datetime import datetime
+from collections import defaultdict
 
 filename="tasks.json"
 
@@ -21,6 +22,7 @@ with open(filename, "r+") as file:
   parser.add_argument("crud_method", type=str)
   parser.add_argument("--task_id", type=int, default=new_id-1)
   parser.add_argument("--task", type=str)
+  parser.add_argument("--status", type=str)
   
   args_list=parser.parse_args()
   
@@ -58,16 +60,28 @@ with open(filename, "r+") as file:
       data["tasks"][args_list.task_id-1]["status"]="done"
       data["tasks"][args_list.task_id-1]["updateAt"]=datetime.now().isoformat()
   
+  # Filter
   elif args_list.crud_method=="list": 
-    print(json.dumps(data, indent=2))
-  
+    if args_list.status is None: 
+      print(json.dumps(data, indent=2))
+    
+    else: 
+      printdata=defaultdict(list)
+      
+      if args_list.status == "done": 
+        for i, value in enumerate(data["tasks"]):
+          if value["status"]=="done": 
+            printdata[str(data["tasks"][i]["id"])]=data["tasks"][i]["description"]
+        
+      elif args_list.status=="in-progress": 
+        for i, value in enumerate(data["tasks"]):
+          if value["status"]=="in-progress": 
+            printdata[str(data["tasks"][i]["id"])]=data["tasks"][i]["description"]
+        
+      print(json.dumps(printdata, indent=2))
+      
   file.seek(0)
   json.dump(data, file, indent=2)
   file.truncate()
   
 file.close()
-
-# # Print the latest file
-# with open(filename, "r") as printfile:
-#   printdata=json.load(printfile)
-# print(json.dumps(data, indent=2))
