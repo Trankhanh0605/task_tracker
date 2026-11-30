@@ -1,13 +1,25 @@
 {
-  "mock_tasks":[
+  "tasks":[
     {
-
+      "id": 1,
+      "description": "Buy clothes for Lunar New Year", 
+      "status": "todo", 
+      "createdAt": "2026-11-30T16:11:54.270638", 
+      "updateAt": "2026-11-30T16:12:55.354469"
     },
     {
-
+      "id": 2,
+      "description": "Learn discrete math", 
+      "status": "in-progress", 
+      "createdAt": "2026-11-30T16:11:54.270638", 
+      "updateAt": "2026-11-30T16:12:55.354469"
     },
     {
-      
+      "id": 3,
+      "description": "Clean the house", 
+      "status": "done", 
+      "createdAt": "2026-11-30T16:11:54.270638", 
+      "updateAt": "2026-11-30T16:12:55.354469"
     }
   ]
 }
