@@ -19,13 +19,10 @@ with open(filename, "r+") as file:
     new_id=data["tasks"][-1]["id"]+1
   
   parser.add_argument("crud_method", type=str)
-  parser.add_argument("task_id", type=int, default=new_id-1)
-  parser.add_argument("task", type=str, default=)
+  parser.add_argument("--task_id", type=int, default=new_id-1)
+  parser.add_argument("--task", type=str)
   
   args_list=parser.parse_args()
-  
-  if args_list.crud_method is None and args_list.task is None:
-    raise BreakContext
   
   new_task={
     "id": new_id,
@@ -34,7 +31,7 @@ with open(filename, "r+") as file:
     "createdAt": str(datetime.now().isoformat()), 
     "updateAt": "",
   }
-  
+ 
   # Add a task
   if args_list.crud_method == "add": 
     data["tasks"].append(new_task)
@@ -48,9 +45,14 @@ with open(filename, "r+") as file:
   elif args_list.crud_method=="delete": 
     tasks=data["tasks"]
     for i, entry in enumerate(tasks): 
-      if entry["id"]==(args_list.task_id-1): 
+      if entry["id"]==(args_list.task_id): 
         del tasks[i]
         break
+      
+  # Mark
+  elif args_list.crud_method == "mark-in-progress": 
+    data["tasks"][args_list.task_id-1]["status"]="in-progress"
+    data["tasks"][args_list.task_id-1]["updateAt"]=datetime.now().isoformat()
   
   file.seek(0)
   json.dump(data, file, indent=2)
@@ -58,9 +60,7 @@ with open(filename, "r+") as file:
   
 file.close()
 
-# Print the latest file
-with open(filename, "r") as printfile:
-  printdata=json.load(printfile)
-print(json.dumps(data, indent=2))
-  
-  
+# # Print the latest file
+# with open(filename, "r") as printfile:
+#   printdata=json.load(printfile)
+# print(json.dumps(data, indent=2))
