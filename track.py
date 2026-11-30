@@ -53,6 +53,13 @@ with open(filename, "r+") as file:
   elif args_list.crud_method == "mark-in-progress": 
     data["tasks"][args_list.task_id-1]["status"]="in-progress"
     data["tasks"][args_list.task_id-1]["updateAt"]=datetime.now().isoformat()
+    
+  elif args_list.crud_method == "mark-done": 
+      data["tasks"][args_list.task_id-1]["status"]="done"
+      data["tasks"][args_list.task_id-1]["updateAt"]=datetime.now().isoformat()
+  
+  elif args_list.crud_method=="list": 
+    print(json.dumps(data, indent=2))
   
   file.seek(0)
   json.dump(data, file, indent=2)
