@@ -66,14 +66,18 @@ with open(filename, "r+") as file:
       printdata=defaultdict(list)
       
       if args_list.status == "done": 
+        temp=0
         for i, value in enumerate(data["tasks"]):
           if value["status"]=="done": 
-            printdata[str(data["tasks"][i]["id"])]=data["tasks"][i]["description"]
+            temp+=1
+            printdata[str(temp)].append(data["tasks"][i])
         
       elif args_list.status=="in-progress": 
+        temp=0
         for i, value in enumerate(data["tasks"]):
           if value["status"]=="in-progress": 
-            printdata[str(data["tasks"][i]["id"])]=data["tasks"][i]["description"]
+            temp+=1
+            printdata[str(temp)].append(data["tasks"][i])
         
       print(json.dumps(printdata, indent=2))
       
