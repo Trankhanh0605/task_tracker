@@ -5,9 +5,6 @@ from collections import defaultdict
 
 filename="tasks.json"
 
-class BreakContext(Exception):
-  pass
-
 parser=argparse.ArgumentParser() 
 # Open file to get the last ID +1
 
