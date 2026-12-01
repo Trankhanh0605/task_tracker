@@ -8,3 +8,13 @@ python3 -m venv .venv
 ```
 
 ## 1. Adding new task
+```python
+python3 track.py add --task "Any task you want" 
+```
+
+## 2. Update task with specific id
+```python
+ python3 track.py update --task_id <id> --task "Any task"
+```
+
+## 3. Delete task with specific id

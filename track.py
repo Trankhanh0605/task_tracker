@@ -45,8 +45,13 @@ with open(filename, "r+") as file:
     tasks=data["tasks"]
     for i, entry in enumerate(tasks): 
       if entry["id"]==(args_list.task_id): 
+        
+        
+        
         del tasks[i]
         break
+    
+    
       
   # Mark
   elif args_list.crud_method == "mark-in-progress": 
