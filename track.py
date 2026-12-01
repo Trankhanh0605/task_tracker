@@ -11,10 +11,11 @@ parser=argparse.ArgumentParser()
 with open(filename, "r+") as file: 
   data=json.load(file)
   
-  if data is None: 
+  tasks=data["tasks"]
+  if len(data["tasks"])==0: 
     new_id=1
   else: 
-    new_id=data["tasks"][-1]["id"]+1
+    new_id=tasks[-1]["id"]+1
   
   parser.add_argument("crud_method", type=str)
   parser.add_argument("--task_id", type=int, default=new_id-1)
@@ -42,19 +43,22 @@ with open(filename, "r+") as file:
     
   # Delete
   elif args_list.crud_method=="delete": 
-    tasks=data["tasks"]
-    flag=False
-    for i, entry in enumerate(tasks): 
-      if entry["id"]==(args_list.task_id): 
-        flag=True
-        for j in range(i,len(tasks)): 
-          tasks[j]["id"]-=1
-        
-        del tasks[i]
-        break
     
-    if flag is False: 
-      print("Your desired remove task is not in the list")
+    if len(tasks)==0: 
+      print("Can not remove from empty list")
+    else: 
+      flag=False
+      for i, entry in enumerate(tasks): 
+        if entry["id"]==(args_list.task_id): 
+          flag=True
+          for j in range(i,len(tasks)): 
+            tasks[j]["id"]-=1
+          
+          del tasks[i]
+          break
+      
+      if flag is False: 
+        print("Your desired remove task is not in the list")
       
   # Mark
   elif args_list.crud_method == "mark-in-progress": 
