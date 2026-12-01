@@ -46,7 +46,8 @@ with open(filename, "r+") as file:
     for i, entry in enumerate(tasks): 
       if entry["id"]==(args_list.task_id): 
         
-        
+        for j in range(i,len(tasks)): 
+          tasks[j]["id"]-=1
         
         del tasks[i]
         break
