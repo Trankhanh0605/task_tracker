@@ -43,16 +43,18 @@ with open(filename, "r+") as file:
   # Delete
   elif args_list.crud_method=="delete": 
     tasks=data["tasks"]
+    flag=False
     for i, entry in enumerate(tasks): 
       if entry["id"]==(args_list.task_id): 
-        
+        flag=True
         for j in range(i,len(tasks)): 
           tasks[j]["id"]-=1
         
         del tasks[i]
         break
     
-    
+    if flag is False: 
+      print("Your desired remove task is not in the list")
       
   # Mark
   elif args_list.crud_method == "mark-in-progress": 
